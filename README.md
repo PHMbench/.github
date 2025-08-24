@@ -49,7 +49,8 @@ PHMbench社区目前开发和维护以下核心平台：
 | 平台名称 | 描述 | 状态 |
 |--------|------|------|
 | [**Vbench**](./Vbench/) | 🏭 工业设备振动信号故障诊断基准平台 | 🔒 内测中 |
-| [**Awesome-PHM-Paper-Agent**](./Awesome-PHM-Paper-Agent/) | 📚 PHM 领域文献智能检索与知识库 | 🛠️ 开发中 |
+| [**Awesome-PHM-Paper-Agent**](./Awesome-PHM-Paper-Agent/) | 📚 PHM 领域文献智能检索与知识库 | 🛠️ 公测中 |
+| [**PHM-Agent 系列(https://github.com/PHMbench/PHM-Agent)] |   | 🛠️ 公测中 |
 
 
 每个平台专注于PHM领域的不同方面，共同构成完整的PHM技术生态。
@@ -57,6 +58,9 @@ PHMbench社区目前开发和维护以下核心平台：
 ## 🔔 最新动态
 
 
+- **2025.09**: 🔬 Vibenchpaper，arxiv发布，PHM foundation model 时代的benchmark
+- **2025.08**: 🔬 PHM-Agent 系列发布，
+- **2025.08**: 🔬 PHM 领域文献智能检索与知识库 建立，
 - **2025.04**: 🔬 PHMbench 社区成立，Vbench平台进入内测阶段
 
 ## 🚀 快速导航
