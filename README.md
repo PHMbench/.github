@@ -50,7 +50,7 @@ PHMbench社区目前开发和维护以下核心平台：
 |--------|------|------|
 | [**Vbench**](./Vbench/) | 🏭 工业设备振动信号故障诊断基准平台 | 🔒 内测中 |
 | [**Awesome-PHM-Paper-Agent**](./Awesome-PHM-Paper-Agent/) | 📚 PHM 领域文献智能检索与知识库 | 🛠️ 公测中 |
-| [**PHM-Agent 系列**](https://github.com/PHMbench/PHM-Agent) |   | 🛠️ 公测中 |
+| [**PHM-Agent 系列**](https://phmbench.github.io/PHM-Agent/) |   | 🛠️ 公测中 |
 
 
 每个平台专注于PHM领域的不同方面，共同构成完整的PHM技术生态。
