@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: >-
+  If you use PHMbench, PHM-Vibench, or PHMFactory, please cite our paper below
+  and record the exact release tag or Git commit, configuration, overrides,
+  data source, random seed, and environment used for the experiment.
+title: PHMbench
+type: software
+authors:
+  - name: PHMbench contributors
+repository-code: https://github.com/PHMbench/PHM-Vibench
+url: https://github.com/PHMbench
+license: Apache-2.0
+keywords:
+  - prognostics and health management
+  - vibration signals
+  - industrial time series
+  - fault diagnosis
+  - benchmark
+  - PyTorch
+abstract: >-
+  PHMbench is an open-source Prognostics and Health Management (PHM) benchmark
+  and tooling ecosystem centered on PHMFactory (PHM-Vibench) for
+  configuration-first industrial signal experiments and phm-data-factory for
+  read-only Apache IoTDB and agent-safe data access.
+preferred-citation:
+  type: conference-paper
+  title: "PHM-Vibench: A Unified and Factory-Style Vibration Benchmarking Framework for the Foundation Model Era"
+  authors:
+    - family-names: Li
+      given-names: Qi
+      affiliation: "Tsinghua University"
+    - family-names: Chen
+      given-names: Bojian
+    - family-names: Li
+      given-names: Xuan
+    - family-names: Chen
+      given-names: Qitong
+    - family-names: Chen
+      given-names: Liang
+    - family-names: Shen
+      given-names: Changqing
+    - family-names: Lu
+      given-names: Lu
+      orcid: "https://orcid.org/0000-0002-5768-5768"
+    - family-names: Qin
+      given-names: Zhaoye
+    - family-names: Chu
+      given-names: Fulei
+  collection-title: "Proceedings of the Asia Pacific Conference of the PHM Society"
+  conference:
+    name: "PHM Society Asia-Pacific Conference"
+  volume: 5
+  issue: 1
+  year: 2025
+  date-published: "2026-01-13"
+  issn: "2994-7219"
+  doi: "10.36001/phmap.2025.v5i1.4303"
+  url: "https://papers.phmsociety.org/index.php/phmap/article/view/4303"
