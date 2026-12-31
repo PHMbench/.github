@@ -1,15 +1,15 @@
 # Project Design Principles
 
-- **Project**: PHMbench Ecosystem (`PHM-Vibench` / `PHMFactory`, `phm-data-factory`, `.github`, `PHM_page`; `PHMGA` archived, `Awesome-PHM-Paper-Agent` retired)
+- **Project**: PHMbench Ecosystem (`PHM-Vibench`, `phm-data-factory`, `.github`, `PHM_page`; `PHMGA` archived, `Awesome-PHM-Paper-Agent` retired)
 - **Last Updated**: 2026-12-31
-- **Scope**: Two-tier constitutional governance across the PHMbench organization. Tier 1 (`PHMbench/.github/PRINCIPLES.md`, `P1`–`P6`) governs cross-repository architecture, user-facing release qualification, minimal default packaging, external CLI/MCP anti-corruption boundaries, two-consumer abstraction discipline, and single-source-of-truth portal gates. Tier 2 (`PHM-Vibench/PRINCIPLES.md`, `P7`–`P11`, merging and superseding `PHM-Vibench/CORE.md`) governs intra-framework `PHMFactory` training-kernel trade-offs (`Data × Model × Task × Loss` orthogonal assembly, static preflight sets, asset-first split & task firewall, raw SI physical-unit state fidelity, and canonical `[B, L, C_max]` tensor layout). Active repositories link to Tier 1 via a single-line pointer in root `AGENTS.md`; whenever a Tier-2 rule conflicts with Tier-1 `P1`–`P6`, Tier-1 holds constitutional precedence.
+- **Scope**: Two-tier constitutional governance across the PHMbench organization. Tier 1 (`PHMbench/.github/PRINCIPLES.md`, `P1`–`P6`) governs cross-repository architecture, user-facing release qualification, minimal default packaging, external CLI/MCP anti-corruption boundaries, two-consumer abstraction discipline, and single-source-of-truth portal gates. Tier 2 (`PHM-Vibench/PRINCIPLES.md`, `P7`–`P11`, merging and superseding `PHM-Vibench/CORE.md`) governs intra-framework `PHM-Vibench` training-kernel trade-offs (`Data × Model × Task × Loss` orthogonal assembly, static preflight sets, asset-first split & task firewall, raw SI physical-unit state fidelity, and canonical `[B, L, C_max]` tensor layout). Active repositories link to Tier 1 via a single-line pointer in root `AGENTS.md`; whenever a Tier-2 rule conflicts with Tier-1 `P1`–`P6`, Tier-1 holds constitutional precedence.
 
 ---
 
 ## P1: 实验语义保真优先于运行期容错降级 (Execution Fidelity Over Silent Fallbacks)
 
 - **裁决规则 (Decision Rule)**: 当请求的实验语义严格保真（`requested experiment = executed experiment`）与运行期自动容错或隐式降级便利性冲突时，优先选择请求的实验语义严格保真并在责任归属边界立即失败退出，因为静默回退（如 CUDA 失败退回 CPU、跳过损坏样本、自动修补标签通道或丢弃已声明指标）会在用户不知情时篡改实验五元组语义，产出的失真基准结论比显式报错昂贵得多。
-- **适用边界与例外 (Boundary & Escape Hatch)**: 严格适用于 `PHMFactory` 的训练、评估、配置合成（`analyze_config`）与预检（`preflight`）全链路。例外场景仅限大规模历史数据一次性迁入存储底座的离线批处理命令（如 `phm-data-iotdb import`），允许用户通过显式命令行参数（如 `--continue-on-error`）开启容错，但必须在落盘报告中完整列出失败样本 ID 且禁止伪造数据集完整性摘要；遇到现有配置契约无法表达的跨平台差异时，必须暂停并升级人工拍板扩展配置协议，严禁植入隐式环境特判。
+- **适用边界与例外 (Boundary & Escape Hatch)**: 严格适用于 `PHM-Vibench` 的训练、评估、配置合成（`analyze_config`）与预检（`preflight`）全链路。例外场景仅限大规模历史数据一次性迁入存储底座的离线批处理命令（如 `phm-data-iotdb import`），允许用户通过显式命令行参数（如 `--continue-on-error`）开启容错，但必须在落盘报告中完整列出失败样本 ID 且禁止伪造数据集完整性摘要；遇到现有配置契约无法表达的跨平台差异时，必须暂停并升级人工拍板扩展配置协议，严禁植入隐式环境特判。
 - **反例警示 (Anti-Pattern)**: 当配置声明 `trainer.device=cuda` 或请求三阶段预训练微调而当前环境无可用 GPU 或某阶段权重缺失时，框架仅打印 `WARNING` 便自动切回 CPU、截断跳过后续阶段或返回 `None` 充当运行成功。
 
 ## P2: 窄口径科学认证面优先于功能与原型广度 (Verified Narrow Surface Over Feature Breadth)
@@ -21,14 +21,14 @@
 ## P3: 零守护进程轻量默认核优先于重型底座与全量预装 (Zero-Daemon Minimal Core Over Heavy Default Stack)
 
 - **裁决规则 (Decision Rule)**: 当受限计算环境（如无 Docker 权限、无外网追踪服务的高校 SSH/Slurm GPU 节点）的零外部守护进程与最小依赖开箱体验同 Apache IoTDB 企业级时序库统一运行或全量基础模型及实验追踪库预装冲突时，优先选择零守护进程与最小科学计算依赖核作为默认安装路径，因为过高的基础设施部署门槛与版本锁死冲突会在首次上手的五分钟内直接劝退外部算法研究者。
-- **适用边界与例外 (Boundary & Escape Hatch)**: 默认 `pip install phmfactory` 仅允许包含运行核心配置解析、离线冒烟与基础 PyTorch 训练所必需的最小依赖集，实验追踪（`wandb`、`swanlab`、`tensorboard`）、重型模型库（`transformers`、`timm`）、可视化界面（`streamlit`）及工业时序库后端（`phm-data-factory` IoTDB）一律拆分为显式可选扩展（Extras）。但轻量默认绝不豁免数据契约一致性——所有本地离线文件读取器与企业级 IoTDB 后端必须对齐同一套只读样本标识与 `NumPy` 数组返回契约，严禁在模型或任务层编写裸文件读取旁路；向默认核心依赖新增任何第三方包必须升级人工拍板。
+- **适用边界与例外 (Boundary & Escape Hatch)**: 默认 `pip install -e .` (`PHM-Vibench`) 仅允许包含运行核心配置解析、离线冒烟与基础 PyTorch 训练所必需的最小依赖集，实验追踪（`wandb`、`swanlab`、`tensorboard`）、重型模型库（`transformers`、`timm`）、可视化界面（`streamlit`）及工业时序库后端（`phm-data-factory` IoTDB）一律拆分为显式可选扩展（Extras）。但轻量默认绝不豁免数据契约一致性——所有本地离线文件读取器与企业级 IoTDB 后端必须对齐同一套只读样本标识与 `NumPy` 数组返回契约，严禁在模型或任务层编写裸文件读取旁路；向默认核心依赖新增任何第三方包必须升级人工拍板。
 - **反例警示 (Anti-Pattern)**: 在默认安装清单中强行锁死单一 `torch` 小版本并无条件捆绑安装云端实验追踪 SDK 与大型视觉/语言模型库，或要求仅需在本地复现公开轴承数据集基线的研究者必须先部署 Docker 与 Apache IoTDB 服务。
 
 ## P4: 只读防腐隔离与声明式边界优先于跨层直连耦合 (Anti-Corruption & Declarative Contracts Over Direct Coupling)
 
 - **裁决规则 (Decision Rule)**: 当外部工具（通用 MCP 智能体客户端、自动化脚本、Streamlit 前端）直接导入内部 Python Factory 或直读原始数据文件的开发捷径与跨层防腐隔离及声明式契约边界冲突时，优先选择通过只读防腐层（`AgentDataTools`）与五段式 YAML 公开 CLI 子进程通信，因为放任外部进程直连训练内核或暴露原始测试集路径会导致运行时依赖相互污染、测试标签隐式泄漏以及双控制面行为分叉。
-- **适用边界与例外 (Boundary & Escape Hatch)**: 数据探查侧，`phm-data-factory` 保持零 PyTorch 依赖，对训练引擎仅暴露返回 `NumPy` 数组的 `PHMDataRepository`，对外部智能体（如 Claude Code、Cursor 等 MCP 客户端，社区不再重复自研维护 `PHMGA` 智能体框架）仅暴露返回有界 JSON 摘要的 `AgentDataTools`；实验执行侧，前端与自动化工具只能产出引用已注册组件的声明式 YAML 并调用 `phmfactory` 公开 CLI。若自动化分析发现现有注册算子或模型不足以表达新故障机理，严禁运行期热注入动态合成的 Python 代码，必须走“提交候选组件 PR + 防泄漏单元测试 + 升级人工审查合入注册表”的例外通道。
-- **反例警示 (Anti-Pattern)**: 在 Streamlit 页面或外部自动化脚本中绕过 `phmfactory` CLI 直接实例化内部 `Model Factory` / `Trainer Factory`，向大模型工具返回未降采样的完整测试集原始波形路径与私有标签，或在基准评测运行期直接 `exec` 大模型即时生成的信号处理代码。
+- **适用边界与例外 (Boundary & Escape Hatch)**: 数据探查侧，`phm-data-factory` 保持零 PyTorch 依赖，对训练引擎仅暴露返回 `NumPy` 数组的 `PHMDataRepository`，对外部智能体（如 Claude Code、Cursor 等 MCP 客户端，社区不再重复自研维护 `PHMGA` 智能体框架）仅暴露返回有界 JSON 摘要的 `AgentDataTools`；实验执行侧，前端与自动化工具只能产出引用已注册组件的声明式 YAML 并调用 `PHM-Vibench` 公开 CLI。若自动化分析发现现有注册算子或模型不足以表达新故障机理，严禁运行期热注入动态合成的 Python 代码，必须走“提交候选组件 PR + 防泄漏单元测试 + 升级人工审查合入注册表”的例外通道。
+- **反例警示 (Anti-Pattern)**: 在 Streamlit 页面或外部自动化脚本中绕过 `PHM-Vibench` CLI 直接实例化内部 `Model Factory` / `Trainer Factory`，向大模型工具返回未降采样的完整测试集原始波形路径与私有标签，或在基准评测运行期直接 `exec` 大模型即时生成的信号处理代码。
 
 ## P5: 删减内联与双消费者准入优先于预防性抽象 (Deletion & Two-Consumer Rule Over Speculative Abstraction)
 

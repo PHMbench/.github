@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: >-
-  If you use PHMbench, PHM-Vibench, or PHMFactory, please cite our paper below
-  and record the exact release tag or Git commit, configuration, overrides,
-  data source, random seed, and environment used for the experiment.
+  If you use PHMbench or PHM-Vibench, please cite our paper below and record
+  the exact release tag or Git commit, configuration, overrides, data source,
+  random seed, and environment used for the experiment.
 title: PHMbench
 type: software
 authors:
@@ -19,9 +19,9 @@ keywords:
   - PyTorch
 abstract: >-
   PHMbench is an open-source Prognostics and Health Management (PHM) benchmark
-  and tooling ecosystem centered on PHMFactory (PHM-Vibench) for
-  configuration-first industrial signal experiments and phm-data-factory for
-  read-only Apache IoTDB and agent-safe data access.
+  and tooling ecosystem centered on PHM-Vibench for configuration-driven
+  industrial signal experiments and phm-data-factory for read-only Apache IoTDB
+  and agent-safe data access.
 preferred-citation:
   type: conference-paper
   title: "PHM-Vibench: A Unified and Factory-Style Vibration Benchmarking Framework for the Foundation Model Era"
